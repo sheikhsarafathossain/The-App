@@ -1,0 +1,27 @@
+# Environment files
+.env
+.env.*
+!.env.example
+
+# .NET build artifacts
+bin/
+obj/
+*.user
+*.suo
+*.cache
+.vs/
+TestResults/
+publish/
+
+# Frontend build & dependencies
+node_modules/
+frontend/dist/
+frontend/.vite/
+backend/TheApp.Api/wwwroot/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
