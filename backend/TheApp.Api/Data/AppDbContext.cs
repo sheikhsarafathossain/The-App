@@ -27,6 +27,7 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
                 .HasConversion<string>()
                 .HasMaxLength(20)
                 .IsRequired();
+            entity.Property(u => u.EmailVerifiedAt).HasColumnName("email_verified_at");
             entity.Property(u => u.CreatedAt).HasColumnName("created_at").IsRequired();
             entity.Property(u => u.LastLoginAt).HasColumnName("last_login_at");
             entity.Property(u => u.LastActivityAt).HasColumnName("last_activity_at");

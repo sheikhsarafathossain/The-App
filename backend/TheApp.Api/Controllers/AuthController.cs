@@ -178,6 +178,7 @@ public sealed class AuthController(
         }
 
         tokenRecord.UsedAt = now;
+        tokenRecord.User.EmailVerifiedAt ??= now;
 
         // Blocked accounts must remain blocked even after confirming their e-mail.
         string message;

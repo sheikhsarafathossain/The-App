@@ -140,9 +140,19 @@ public sealed class UsersController(
     {
         var targetIds = request.UserIds.Distinct().ToList();
 
-        var affected = await dbContext.Users
-            .Where(u => targetIds.Contains(u.Id) && u.Status == UserStatus.Blocked)
+        await using var transaction = await dbContext.Database.BeginTransactionAsync(cancellationToken);
+
+        var unblockedActive = await dbContext.Users
+            .Where(u => targetIds.Contains(u.Id) && u.Status == UserStatus.Blocked && u.EmailVerifiedAt != null)
             .ExecuteUpdateAsync(setters => setters.SetProperty(u => u.Status, UserStatus.Active), cancellationToken);
+
+        var unblockedUnverified = await dbContext.Users
+            .Where(u => targetIds.Contains(u.Id) && u.Status == UserStatus.Blocked && u.EmailVerifiedAt == null)
+            .ExecuteUpdateAsync(setters => setters.SetProperty(u => u.Status, UserStatus.Unverified), cancellationToken);
+
+        await transaction.CommitAsync(cancellationToken);
+
+        var affected = unblockedActive + unblockedUnverified;
 
         var message = affected switch
         {

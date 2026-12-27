@@ -9,6 +9,7 @@ public sealed class User
     public string? Title { get; set; }
     public string? Company { get; set; }
     public UserStatus Status { get; set; } = UserStatus.Unverified;
+    public DateTimeOffset? EmailVerifiedAt { get; set; }
     public DateTimeOffset CreatedAt { get; set; }
     public DateTimeOffset? LastLoginAt { get; set; }
     public DateTimeOffset? LastActivityAt { get; set; }
